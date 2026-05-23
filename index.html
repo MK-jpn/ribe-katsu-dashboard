@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>リベ活ダッシュボード</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>リベ活ダッシュボード</h1>
+    <p id="today-date"></p>
+  </header>
+
+  <main>
+    <!-- クイックリンク -->
+    <section class="card">
+      <h2>リベシティ クイックリンク</h2>
+      <div class="links-grid">
+        <a href="https://liberaluni.com" target="_blank" class="link-btn">🏠 ホーム</a>
+        <a href="https://liberaluni.com/chat" target="_blank" class="link-btn">💬 チャット</a>
+        <a href="https://liberaluni.com/calendar" target="_blank" class="link-btn">📅 カレンダー</a>
+        <a href="https://liberaluni.com/homework" target="_blank" class="link-btn">📝 宿題リスト</a>
+        <a href="https://liberaluni.com/seminar" target="_blank" class="link-btn">🎓 セミナー</a>
+        <a href="https://liberaluni.com/job" target="_blank" class="link-btn">💼 ジョブサーチ</a>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <!-- 今日のチェックリスト -->
+      <section class="card">
+        <h2>今日のリベ活チェック</h2>
+        <ul class="checklist" id="daily-checklist">
+          <li><label><input type="checkbox"> チャットを確認する</label></li>
+          <li><label><input type="checkbox"> 宿題リストを見る</label></li>
+          <li><label><input type="checkbox"> セミナー・ライブをチェック</label></li>
+          <li><label><input type="checkbox"> つぶやきを投稿する</label></li>
+          <li><label><input type="checkbox"> 新しい人にコメントする</label></li>
+        </ul>
+        <div class="add-item">
+          <input type="text" id="new-task" placeholder="タスクを追加...">
+          <button onclick="addTask()">追加</button>
+        </div>
+      </section>
+
+      <!-- 習慣トラッカー -->
+      <section class="card">
+        <h2>習慣トラッカー（今週）</h2>
+        <div class="habit-tracker" id="habit-tracker">
+          <!-- JSで生成 -->
+        </div>
+        <div class="add-item">
+          <input type="text" id="new-habit" placeholder="習慣を追加...">
+          <button onclick="addHabit()">追加</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 目標・メモ -->
+    <section class="card">
+      <h2>マイゴール・メモ</h2>
+      <textarea id="memo" placeholder="目標や気づきを自由に書きましょう...&#10;&#10;例）今月の目標：リベシティのセミナーに3回参加する"></textarea>
+      <button onclick="saveMemo()" class="save-btn">保存する</button>
+      <span id="save-msg" class="save-msg"></span>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
