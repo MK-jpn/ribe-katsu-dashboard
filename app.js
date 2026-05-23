@@ -93,9 +93,13 @@ function renderHabitRow(name, container) {
   const daysEl = document.createElement('div');
   daysEl.className = 'habit-days';
 
+  const todayIndex = (new Date().getDay() + 6) % 7; // 月=0, 日=6
+
   DAYS.forEach((day, i) => {
     const box = document.createElement('div');
-    box.className = 'day-box' + ((state[name] && state[name][i]) ? ' done' : '');
+    const isToday = i === todayIndex;
+    const isDone = state[name] && state[name][i];
+    box.className = ['day-box', isDone ? 'done' : '', isToday ? 'today' : ''].filter(Boolean).join(' ');
     box.textContent = day;
     box.addEventListener('click', () => {
       const s = JSON.parse(localStorage.getItem('habit-state-' + weekKey) || '{}');

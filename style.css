@@ -206,6 +206,16 @@ main {
   color: white;
 }
 
+.day-box.today {
+  border-color: #f59e0b;
+  font-weight: 700;
+  color: #b45309;
+}
+
+.day-box.today.done {
+  border-color: #f59e0b;
+}
+
 /* メモ */
 textarea {
   width: 100%;
